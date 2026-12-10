@@ -38,6 +38,7 @@ p{margin:0}button{font:inherit;color:inherit}
 .tg button[aria-pressed=true]{background:var(--ink);color:var(--paper)}
 .dk .tg button[aria-pressed=true]{background:#e7eef4;color:#0a1a2a}
 :focus-visible{outline:3px solid var(--warn);outline-offset:3px}
+.rnow{margin-top:26px}.rnow b{display:block;font:800 clamp(56px,6vw,84px)/.9 var(--sans);font-stretch:68%;color:var(--leak)}.rnow span{display:block;font:14px/1.4 var(--sans);color:var(--mute);margin-top:8px}
 html.paged .page:not(.cur){display:none}
 .page.cur{animation:pgin .45s ease both}
 @keyframes pgin{from{opacity:0;transform:translateY(14px)}}
@@ -295,7 +296,7 @@ html.paged .page:not(.cur){display:none}
   </article>
 
   <article class="fig">
-   <div class="side"><h3>Every rate rise lands on the same people</h3><p>The central bank has raised rates three times since July to cool prices and housing. Its own estimates show who pays first.</p></div>
+   <div class="side"><h3>Every rate rise lands on the same people</h3><p>The central bank has raised rates three times since July, to 3.25%, to cool prices and housing. Its own estimates show who pays first.</p><p class="rnow"><b>3.25%</b><span>policy rate after three hikes since July</span></p></div>
    <div class="vis">
     <div class="hike" id="hike"></div>
     <button class="hbtn" type="button" id="hikeBtn">Raise rates by 0.25 point</button>
