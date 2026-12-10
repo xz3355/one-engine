@@ -39,6 +39,7 @@ p{margin:0}button{font:inherit;color:inherit}
 .dk .tg button[aria-pressed=true]{background:#e7eef4;color:#0a1a2a}
 :focus-visible{outline:3px solid var(--warn);outline-offset:3px}
 .rnow{margin-top:26px}.rnow b{display:block;font:800 clamp(56px,6vw,84px)/.9 var(--sans);font-stretch:68%;color:var(--leak)}.rnow span{display:block;font:14px/1.4 var(--sans);color:var(--mute);margin-top:8px}
+.dsrdef{font:500 15px/1.45 var(--sans);border-left:3px solid var(--leak);padding:6px 0 6px 12px;margin:16px 0 14px}.dsrdef b{font-weight:700}
 html.paged .page:not(.cur){display:none}
 .page.cur{animation:pgin .45s ease both}
 @keyframes pgin{from{opacity:0;transform:translateY(14px)}}
@@ -287,11 +288,11 @@ html.paged .page:not(.cur){display:none}
   </article>
 
   <article class="fig">
-   <div class="side"><h3>The average says fine. Look closer.</h3><p>On average Korean households spend 11% of income on debt payments, no worse than many rich countries. But about 11 in every 100 indebted households are past the point where they start cutting back, and among the poorest it is nearly 15.</p></div>
+   <div class="side"><h3>The average says fine. Look closer.</h3><p class="dsrdef"><b>Household debt service ratio (DSR)</b> = loan payments (interest + principal) ÷ income</p><p>On average, Korean households' DSR is 11%, no worse than other advanced economies. But about 11 in every 100 indebted households have a DSR above 46%, the point where they start cutting back. Among the poorest, it is nearly 15.</p></div>
    <div class="vis">
     <div class="tg" role="group" aria-label="View"><button type="button" data-w="avg" aria-pressed="true">The average</button><button type="button" data-w="close" aria-pressed="false">Look closer</button></div>
-    <div class="waffle" id="waffle" role="img" aria-label="100 indebted households; 11 spend more than 46% of income on debt"></div>
-    <div class="wnum" id="wnum">11%</div><p class="sm" id="wnote">of household income goes on debt payments, on average</p>
+    <div class="waffle" id="waffle" role="img" aria-label="100 indebted households; 11 have a DSR above 46%"></div>
+    <div class="wnum" id="wnum">11%</div><p class="sm" id="wnote">average household DSR: share of income that goes on debt payments</p>
    </div>
   </article>
 
@@ -456,7 +457,7 @@ for(const b of $$('[data-yr]'))b.onclick=()=>{press(b.parentNode,b);setY(b.datas
 
 /* waffle */
 const wf=$('#waffle');wf.innerHTML=Array.from({length:100},(_,i)=>`<i class="${i<11?'r':''}"></i>`).join('');
-for(const b of $$('[data-w]'))b.onclick=()=>{press(b.parentNode,b);const c=b.dataset.w==='close';wf.classList.toggle('hot',c);$('#wnum').textContent=c?'11 in 100':'11%';$('#wnum').style.color=c?'var(--leak)':'';$('#wnote').textContent=c?'indebted households spend over 46% of income on debt, the point where they cut spending. Among the poorest fifth: 14.5 in 100.':'of household income goes on debt payments, on average'};
+for(const b of $$('[data-w]'))b.onclick=()=>{press(b.parentNode,b);const c=b.dataset.w==='close';wf.classList.toggle('hot',c);$('#wnum').textContent=c?'11 in 100':'11%';$('#wnum').style.color=c?'var(--leak)':'';$('#wnote').textContent=c?'indebted households have a DSR above 46%, the point where they cut spending. Among the poorest fifth: 14.5 in 100.':'average household DSR: share of income that goes on debt payments'};
 
 /* rate hike */
 const hk=[['Lowest-income fifth',.48,'q1'],['Second-lowest fifth',.40,''],['Self-employed',.32,''],['All indebted households',.27,'']];
