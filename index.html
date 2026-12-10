@@ -1,0 +1,490 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>One Engine</title>
+<meta name="claude:search" content="One Engine is a scrolling visual story about South Korea's political and financial risk, told through the picture of a ship driven by a single engine: memory chips. Readers move from the engine to the hull of external buffers to the leaks below deck, with animated charts, toggles and a closing risk scorecard. Styled like a newspaper visual investigation with a deep sea-navy and paper palette.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..800&family=Source+Serif+4:ital,opsz,wght@0,8..60,400..650;1,8..60,400&display=swap" rel="stylesheet">
+<style>
+/* VOICE a visual investigation desk telling one story in four scenes; few words, one takeaway per figure
+   IDEA a ship's cross-section: one engine (chips), a strong hull (external buffers), water seeping in below deck (households)
+   PICTURE the ship on a night sea in the hero; each scene opens one part of it
+   COLOUR deep sea navy for the outside world, paper for evidence; engine blue, hull teal, leak red
+   TYPE Archivo condensed for structure and big figures, Source Serif 4 for the few sentences
+   LAYOUT full-bleed dark bands for immersive scenes, 1240px paper bands for figures; stacks below 760px */
+:root{color-scheme:light dark;--paper:light-dark(#f4f5f1,#111920);--paper2:light-dark(#e8ebe5,#0d141a);--ink:light-dark(#13212e,#e4eaef);--mute:light-dark(#566472,#98a5b2);--rule:light-dark(#d2d7db,#26323e);--card:light-dark(#fff,#17212b);
+--sea:#0a1a2a;--sea2:#0f2639;--nink:#e7eef4;--nmute:#93a9bd;--nrule:#21394f;
+--eng:light-dark(#1d5fd1,#6aa2ff);--hull:light-dark(#0e7a66,#3cc4a6);--leak:light-dark(#c2412d,#ff7a63);--warn:light-dark(#b8790e,#f2b14e);
+--sans:"Archivo",system-ui,sans-serif;--serif:"Source Serif 4",Georgia,serif}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:64px;scroll-behavior:smooth}
+body{margin:0;background:var(--paper);color:var(--ink);font:17px/1.55 var(--serif);overflow-x:clip}
+h1,h2,h3{font-family:var(--sans);margin:0;text-wrap:balance;line-height:1.05}
+h2{font-size:clamp(36px,5vw,62px);font-stretch:76%;font-weight:800;letter-spacing:-.015em}
+h3{font-size:clamp(22px,2.3vw,30px);font-stretch:86%;font-weight:750;line-height:1.12}
+p{margin:0}button{font:inherit;color:inherit}
+.wrap{max-width:1240px;margin:0 auto;padding:0 max(4vw,18px)}
+.band{padding:clamp(60px,8vw,120px) 0}
+.dk{--ink:var(--nink);--mute:var(--nmute);--rule:var(--nrule);--card:#132c43;--eng:#6aa2ff;--hull:#3cc4a6;--leak:#ff7a63;--warn:#f2b14e;background:var(--sea);color:var(--nink)}
+.dek{font-size:clamp(18px,1.7vw,21px);line-height:1.5;max-width:620px;color:var(--mute);margin-top:16px}
+.sm{font:14px/1.45 var(--sans);color:var(--mute)}
+.take{font:500 clamp(20px,2vw,26px)/1.35 var(--serif);max-width:32em;margin-top:44px;padding-left:20px;border-left:3px solid currentColor}
+.tg{display:inline-flex;border:1px solid var(--rule);border-radius:22px;padding:3px;background:var(--card);margin-bottom:18px;flex-wrap:wrap}
+.tg button{border:0;background:none;border-radius:18px;min-height:40px;padding:0 16px;font:600 14px/1 var(--sans);color:var(--mute);cursor:pointer}
+.tg button[aria-pressed=true]{background:var(--ink);color:var(--paper)}
+.dk .tg button[aria-pressed=true]{background:#e7eef4;color:#0a1a2a}
+:focus-visible{outline:3px solid var(--warn);outline-offset:3px}
+html.paged .page:not(.cur){display:none}
+.page.cur{animation:pgin .45s ease both}
+@keyframes pgin{from{opacity:0;transform:translateY(14px)}}
+.nextch{display:flex;justify-content:flex-end;margin-top:70px}
+.nextch button{border:1px solid currentColor;background:none;border-radius:24px;min-height:44px;padding:0 22px;font:600 15px/1 var(--sans);cursor:pointer;opacity:.8}
+.nextch button:hover{opacity:1}
+.hero .nextch{padding-bottom:40px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.top{position:fixed;inset:0 0 auto 0;z-index:40;background:rgba(10,26,42,.88);backdrop-filter:blur(8px);border-bottom:1px solid #1b3348;color:#e7eef4}
+.top .wrap{display:flex;align-items:center;gap:18px;height:56px;max-width:none}
+.brand{font:800 20px/1 var(--sans);font-stretch:72%;text-decoration:none;color:#fff;flex:none}
+.chap{display:flex;gap:2px;overflow-x:auto;scrollbar-width:none;flex:1}
+.chap a{flex:none;font:500 14px/1 var(--sans);padding:11px;border-radius:6px;text-decoration:none;color:#a9bdcf}
+.chap a:hover,.chap a.on{color:#fff;background:#173149}
+.srcb{flex:none;font:600 14px/1 var(--sans);background:#e7eef4;color:#0a1a2a;border:0;border-radius:20px;min-height:36px;padding:0 16px;cursor:pointer}
+@media(max-width:720px){.chap{display:none}.top .wrap{justify-content:space-between}}
+</style>
+<nav class="top" aria-label="Chapters"><div class="wrap">
+ <a class="brand" href="#top">One Engine</a>
+ <div class="chap" id="chap"><a href="#engine">The Engine</a><a href="#hull">The Hull</a><a href="#deck">Below Deck</a><a href="#course">Who Steers</a></div>
+ <button class="srcb" type="button" id="openSrc">Sources</button>
+</div></nav>
+
+<style>
+.hero{padding:92px 0 0;position:relative;overflow:hidden}
+.hgrid{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:24px;align-items:center;max-width:1480px}
+.hero h1{font-size:clamp(64px,8vw,132px);font-stretch:64%;font-weight:800;letter-spacing:-.025em;line-height:.86;color:#fff}
+.claim{font:italic 400 clamp(24px,2.6vw,36px)/1.2 var(--serif);margin-top:24px;color:#fff;max-width:15em}
+.hsub{font:16px/1.5 var(--sans);color:var(--nmute);margin-top:18px;max-width:30em}
+.legend{display:flex;flex-wrap:wrap;gap:8px 20px;margin-top:26px;font:500 14px/1.3 var(--sans);color:#cfdbe6}
+.legend span{display:inline-flex;align-items:center;gap:8px}
+.legend i{width:12px;height:12px;border-radius:3px;background:var(--c)}
+#ship{width:100%;height:auto;display:block}
+.wave{animation:bob 6s ease-in-out infinite}
+.wave2{animation:bob 7.5s ease-in-out infinite reverse}
+@keyframes bob{50%{transform:translateX(-30px)}}
+.glow{animation:pulse 2.4s ease-in-out infinite}
+@keyframes pulse{50%{opacity:.45}}
+.seep{animation:rise 5s ease-in-out infinite}
+@keyframes rise{50%{transform:translateY(-6px)}}
+.ledger{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-top:1px solid var(--nrule);margin-top:8px}
+.ledger>div{padding:26px 24px 36px 0;border-right:1px solid var(--nrule)}
+.ledger>div+div{padding-left:24px}.ledger>div:last-child{border-right:0}
+.big{display:block;font:800 clamp(46px,5.6vw,80px)/.95 var(--sans);font-stretch:68%;color:#fff}
+.ledger p{font:15.5px/1.4 var(--sans);color:#c3d2df;margin-top:10px;max-width:22em}
+@media(max-width:900px){.hgrid{grid-template-columns:minmax(0,1fr)}.ledger{grid-template-columns:minmax(0,1fr)}.ledger>div,.ledger>div+div{padding:20px 0;border-right:0;border-bottom:1px solid var(--nrule)}}
+</style>
+<header class="hero dk page" id="top">
+ <div class="wrap hgrid">
+  <div>
+   <h1>One Engine</h1>
+   <p class="claim">South Korea runs on one engine. The danger isn't the engine.</p>
+   <p class="hsub">A visual risk report on South Korea, 2026: why an economy this concentrated is not fragile, and where its real risks sit.</p>
+   <div class="legend"><span style="--c:var(--eng)"><i></i>The engine: memory chips</span><span style="--c:var(--hull)"><i></i>The hull: external buffers</span><span style="--c:var(--leak)"><i></i>Below deck: households</span></div>
+  </div>
+  <svg id="ship" viewBox="0 0 760 460" role="img" aria-label="A cargo ship on a night sea, powered by one glowing engine, with water seeping in below deck">
+   <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0a1a2a"/><stop offset="1" stop-color="#14324c"/></linearGradient>
+    <linearGradient id="seaG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#123754"/><stop offset="1" stop-color="#081521"/></linearGradient>
+    <linearGradient id="hullG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2a8c79"/><stop offset="1" stop-color="#145247"/></linearGradient>
+    <radialGradient id="engG"><stop offset="0" stop-color="#9cc3ff"/><stop offset="1" stop-color="#1d5fd1" stop-opacity="0"/></radialGradient>
+   </defs>
+   <rect width="760" height="460" fill="url(#sky)"/>
+   <circle cx="640" cy="70" r="26" fill="#e7eef4" opacity=".85"/>
+   <g fill="#e7eef4" opacity=".5"><circle cx="90" cy="50" r="1.4"/><circle cx="210" cy="90" r="1.1"/><circle cx="350" cy="40" r="1.3"/><circle cx="520" cy="120" r="1"/><circle cx="720" cy="160" r="1.2"/></g>
+   <g transform="translate(120 140)">
+    <rect x="300" y="-40" width="26" height="70" fill="#d7e2ea"/><rect x="300" y="-40" width="26" height="12" fill="#c2412d"/>
+    <rect x="200" y="0" width="210" height="60" fill="#e7eef4"/><rect x="200" y="0" width="210" height="10" fill="#c9d6e0"/>
+    <g fill="#0f2639"><rect x="220" y="22" width="22" height="16"/><rect x="254" y="22" width="22" height="16"/><rect x="288" y="22" width="22" height="16"/><rect x="322" y="22" width="22" height="16"/><rect x="356" y="22" width="22" height="16"/></g>
+    <g><rect x="20" y="20" width="56" height="40" fill="#1d5fd1"/><rect x="80" y="20" width="56" height="40" fill="#2f6fd9"/><rect x="140" y="20" width="56" height="40" fill="#1d5fd1"/><rect x="50" y="-20" width="56" height="40" fill="#2f6fd9"/><rect x="110" y="-20" width="56" height="40" fill="#164fae"/></g>
+    <path d="M-10 60 H500 L470 160 H30 Z" fill="url(#hullG)"/>
+    <path d="M-10 60 H500 L496 74 H-6 Z" fill="#3cc4a6"/>
+    <path d="M30 160 H470 L464 168 H36 Z" fill="#0b3a33"/>
+    <rect x="40" y="96" width="410" height="54" rx="4" fill="#0b2f2a" opacity=".55"/>
+    <path class="seep" d="M44 140 q30 -8 60 0 t60 0 t60 0 t60 0 t60 0 t60 0 t40 0 V150 H44 Z" fill="#ff7a63" opacity=".85"/>
+    <circle cx="380" cy="118" r="44" fill="url(#engG)" class="glow"/>
+    <rect x="360" y="102" width="40" height="32" rx="4" fill="#6aa2ff"/>
+    <g stroke="#cfe0ff" stroke-width="2"><path d="M366 108h28M366 115h28M366 122h28M366 129h28"/></g>
+    <text x="380" y="92" text-anchor="middle" font-family="Archivo" font-weight="700" font-size="14" fill="#cfe0ff">CHIPS</text>
+   </g>
+   <g class="wave"><path d="M-40 300 q40 -14 80 0 t80 0 t80 0 t80 0 t80 0 t80 0 t80 0 t80 0 t80 0 t80 0 V460 H-40 Z" fill="url(#seaG)"/></g>
+   <g class="wave2" opacity=".6"><path d="M-40 330 q50 -12 100 0 t100 0 t100 0 t100 0 t100 0 t100 0 t100 0 t100 0 V460 H-40 Z" fill="#0a2236"/></g>
+  </svg>
+ </div>
+ <div class="wrap" style="max-width:1480px">
+  <div class="ledger">
+   <div><span class="big" data-count="52" data-suf="%">52%</span><p>of everything South Korea exported in November 2026 was semiconductors, a first.</p></div>
+   <div><span class="big">2 firms</span><p>Samsung Electronics and SK hynix make up more than half of the KOSPI 200 stock index.</p></div>
+   <div><span class="big">AA</span><p>All three major rating agencies still rate Korea in the AA range, with a stable outlook.</p></div>
+  </div>
+ <div class="nextch"><button type="button" data-go="engine">Next: The Engine →</button></div>
+ </div>
+</header>
+
+<style>
+.fig{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr);gap:clamp(28px,4vw,64px);padding:clamp(44px,6vw,84px) 0;border-top:1px solid var(--rule);align-items:center}
+.fig.first{border-top:0}
+.side p{margin-top:14px}
+.vis{position:relative}
+#hbm{width:100%;height:auto;display:block}
+.die{transition:transform .8s cubic-bezier(.2,.8,.2,1),opacity .8s}
+.cyc{width:100%;height:auto;display:block}
+.cyc path{fill:none;stroke-width:4;stroke-linecap:round;transition:opacity .5s}
+.cols{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:clamp(8px,1.6vw,20px);align-items:end;height:300px;position:relative;border-bottom:1.5px solid var(--ink)}
+.col{display:flex;flex-direction:column;justify-content:flex-end;height:100%;position:relative}
+.col .v{font:700 17px/1 var(--sans);text-align:center;margin-bottom:6px}
+.col .b{background:var(--eng);border-radius:3px 3px 0 0;height:0;transition:height 1s cubic-bezier(.2,.8,.2,1)}
+.col .m{font:13px/1.3 var(--sans);color:var(--mute);text-align:center;position:absolute;bottom:-26px;left:-6px;right:-6px;white-space:nowrap}
+.actl{position:absolute;left:0;right:0;border-top:2px dashed var(--mute)}
+.actl span{position:absolute;left:0;top:-24px;font:600 13px/1 var(--sans);color:var(--mute);background:var(--paper);padding-right:6px}
+.mult{position:absolute;right:0;top:-4px;font:italic 600 18px/1 var(--serif);color:var(--eng)}
+.replay{margin-top:44px;font:600 14px/1 var(--sans);border:1px solid var(--rule);background:transparent;border-radius:20px;padding:0 16px;min-height:40px;cursor:pointer;color:var(--mute)}
+@media(max-width:860px){.fig{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="page band" id="engine">
+ <div class="wrap">
+  <h2>The Engine</h2>
+  <p class="dek">AI runs on memory, and the most advanced memory is made in Korea. That made chips the engine of the whole economy.</p>
+
+  <article class="fig first">
+   <div class="side"><h3>Only three firms make HBM at scale. Two of them are Korean.</h3><p>High-bandwidth memory stacks chips on top of each other beside an AI processor. Nvidia, Google and Amazon all need it, and each order is designed with the customer.</p></div>
+   <div class="vis">
+    <svg id="hbm" viewBox="0 0 640 300" role="img" aria-label="Memory dies stacking into an HBM tower next to an AI processor"></svg>
+   </div>
+  </article>
+
+  <article class="fig">
+   <div class="side"><h3>Ordinary memory is a roller coaster. HBM is a contract.</h3><p>Ordinary memory booms and busts as factories overbuild. HBM is sold in long-term deals, so the engine is steadier than it looks.</p><p class="sm" style="margin-top:12px">Shapes are illustrative, not data.</p></div>
+   <div class="vis">
+    <div class="tg" role="group" aria-label="Memory type"><button type="button" data-cyc="dram" aria-pressed="true">Ordinary memory</button><button type="button" data-cyc="hbm" aria-pressed="false">HBM</button></div>
+    <svg class="cyc" viewBox="0 0 640 220" role="img" aria-label="An illustrative boom-and-bust price curve compared with a steady contract line">
+     <line x1="0" y1="200" x2="640" y2="200" stroke="var(--rule)" stroke-width="1.5"/>
+     <path id="cDram" d="M10 150 C70 150 90 40 150 40 S230 180 290 180 S370 30 430 30 S510 170 570 170 S620 120 630 110" stroke="var(--leak)"/>
+     <path id="cHbm" d="M10 120 L630 96" stroke="var(--eng)" opacity=".15"/>
+     <g font-family="Archivo" font-size="14" fill="var(--mute)"><text x="120" y="28">boom</text><text x="262" y="210">bust</text><text x="470" y="118" id="cLab">long-term contract</text></g>
+    </svg>
+   </div>
+  </article>
+
+  <article class="fig">
+   <div class="side"><h3>The boom outran its own forecasters</h3><p>In fifteen months the Bank of Korea raised its forecast for the 2026 surplus almost sixfold. By September the real figure had already passed every forecast made before August.</p><button class="replay" type="button" id="replay">Replay</button></div>
+   <div class="vis" style="padding:30px 0 34px">
+    <div class="cols" id="cols"><div class="actl" id="actl"><span>Actual, Jan–Sep 2026: $341bn</span></div><div class="mult">5.9×</div></div>
+   </div>
+  </article>
+  <p class="take">The engine is real and hard to replace. But a boom nobody saw coming could reverse just as fast.</p>
+ <div class="nextch"><button type="button" data-go="hull">Next: The Hull →</button></div>
+ </div>
+</section>
+
+<style>
+.duel{display:grid;gap:18px}
+.dr{display:grid;grid-template-columns:9em minmax(0,1fr);gap:14px;align-items:center}
+.dr b{font:600 15px/1.25 var(--sans)}
+.dr .bar{height:44px;border-radius:4px;transition:width 1s cubic-bezier(.2,.8,.2,1);display:flex;align-items:center;padding:0 12px;font:700 16px/1 var(--sans);color:#06131f;white-space:nowrap}
+.ratio{font:800 clamp(64px,9vw,128px)/.9 var(--sans);font-stretch:66%;margin-top:26px;transition:color .6s}
+.storms{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:20px}
+.storm{border:1px solid var(--nrule);border-radius:10px;padding:22px;background:var(--sea2)}
+.storm svg{width:56px;height:56px;display:block;margin-bottom:12px}
+.storm b{font:700 19px/1.2 var(--sans);color:#fff;display:block}
+.storm p{font:15.5px/1.45 var(--sans);color:#c3d2df;margin-top:8px}
+.storm .ok{display:inline-flex;align-items:center;gap:6px;font:600 13px/1 var(--sans);color:var(--hull);margin-top:14px}
+.storm .ok::before{content:"";width:9px;height:9px;border-radius:50%;background:var(--hull)}
+.rate{display:flex;flex-wrap:wrap;gap:14px;margin-top:40px}
+.rate div{border:1.5px solid var(--hull);border-radius:10px;padding:14px 20px;text-align:center;min-width:8.5em}
+.rate b{display:block;font:800 34px/1 var(--sans);font-stretch:70%;color:#fff}
+.rate span{font:13.5px/1.3 var(--sans);color:var(--nmute)}
+@media(max-width:860px){.storms{grid-template-columns:minmax(0,1fr)}.dr{grid-template-columns:minmax(0,1fr);gap:6px}}
+</style>
+<section class="page band dk" id="hull">
+ <div class="wrap">
+  <h2>The Hull</h2>
+  <p class="dek">If the engine stalled, could Korea pay what it owes the world? In 1997 the answer was no. Today it is not close.</p>
+
+  <article class="fig first">
+   <div class="side"><h3>Debt due within a year, against the dollars on hand</h3><p>In 1997 short-term foreign debt was about seven times the reserves Korea could use, and foreign banks pulled out. Today reserves cover it more than twice over.</p></div>
+   <div class="vis">
+    <div class="tg" role="group" aria-label="Year"><button type="button" data-yr="1997" aria-pressed="true">1997</button><button type="button" data-yr="2026" aria-pressed="false">2026</button></div>
+    <div class="duel">
+     <div class="dr"><b>Short-term debt</b><div class="bar" id="bDebt" style="background:var(--leak)"></div></div>
+     <div class="dr"><b>Reserves</b><div class="bar" id="bRes" style="background:var(--hull)"></div></div>
+    </div>
+    <div class="ratio" id="ratio"></div>
+    <p class="sm" id="ratioNote"></p>
+   </div>
+  </article>
+
+  <h3 style="margin-top:20px">Three storms hit the hull in 2026. None broke through.</h3>
+  <div class="storms">
+   <div class="storm"><svg viewBox="0 0 56 56"><path d="M4 28h48" stroke="#93a9bd" stroke-width="3"/><circle cx="28" cy="28" r="10" fill="#3cc4a6"/><path d="M4 22l-2 6 2 6M52 22l2 6-2 6" stroke="#93a9bd" stroke-width="3" fill="none"/></svg><b>Caught between the US and China</b><p>China is the biggest customer, the US the security guarantor. Neither can build AI without Korean memory.</p><span class="ok">Absorbed: a seat at the table</span></div>
+   <div class="storm"><svg viewBox="0 0 56 56"><path d="M6 40h44l-6 8H12z" fill="#93a9bd"/><rect x="20" y="28" width="16" height="12" fill="#ff7a63"/><path d="M4 18q12-10 24 0t24 0" stroke="#93a9bd" stroke-width="3" fill="none"/></svg><b>War near the Strait of Hormuz</b><p>About 70% of Korea's crude passes through it. Oil passed $107 and the won hit a 17-year low.</p><span class="ok">Absorbed: reserves and surplus</span></div>
+   <div class="storm"><svg viewBox="0 0 56 56"><rect x="10" y="12" width="36" height="32" rx="3" fill="none" stroke="#93a9bd" stroke-width="3"/><path d="M18 24h20M18 32h12" stroke="#93a9bd" stroke-width="3"/><text x="34" y="42" font-family="Archivo" font-weight="800" font-size="14" fill="#f2b14e">%</text></svg><b>US tariff threats</b><p>Washington warned Korea's 15% tariff could rise to 25%, even as exports to the US and China both more than doubled.</p><span class="ok">Absorbed: so far</span></div>
+  </div>
+  <div class="rate"><div><b>Aa2</b><span>Moody's</span></div><div><b>AA</b><span>S&amp;P</span></div><div><b>AA-</b><span>Fitch</span></div></div>
+  <p class="take">The weakness that sank Korea in 1997 is gone. The hull holds.</p>
+ <div class="nextch"><button type="button" data-go="deck">Next: Below Deck →</button></div>
+ </div>
+</section>
+
+<style>
+#deck{background:var(--paper)}
+.kshape{width:100%;height:auto;display:block}
+.waffle{display:grid;grid-template-columns:repeat(20,minmax(0,1fr));gap:5px;max-width:560px}
+.waffle i{aspect-ratio:1;border-radius:50%;background:var(--rule);transition:background .5s}
+.waffle.hot i.r{background:var(--leak)}
+.wnum{font:800 clamp(48px,6vw,84px)/.95 var(--sans);font-stretch:66%;margin-top:22px}
+.hike{display:grid;gap:14px}
+.hr{display:grid;grid-template-columns:12em minmax(0,1fr) 4em;gap:12px;align-items:center;font:15px/1.3 var(--sans)}
+.hr .t{height:26px;background:var(--paper2);border-radius:3px;overflow:hidden}
+.hr .f{height:100%;width:0;transition:width .9s cubic-bezier(.2,.8,.2,1);background:var(--mute)}
+.hr.q1 .f{background:var(--leak)}.hr.q1{font-weight:700}
+.hr em{font:700 15px/1 var(--sans);font-style:normal;text-align:right}
+.hbtn{margin-top:22px;font:700 15px/1 var(--sans);background:var(--leak);color:#fff;border:0;border-radius:22px;min-height:44px;padding:0 20px;cursor:pointer}
+.wall{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:18px}
+.brick{border-radius:10px;padding:24px;background:var(--card);border:1px solid var(--rule)}
+.brick .big2{font:800 clamp(44px,5vw,70px)/.95 var(--sans);font-stretch:66%;display:block}
+.brick p{font:15.5px/1.45 var(--sans);color:var(--mute);margin-top:8px}
+.brick.crack{border-color:var(--leak);background:light-dark(#fbefec,#2a1a17)}
+.people{display:grid;grid-template-columns:repeat(13,minmax(0,1fr));gap:6px;max-width:560px}
+.people svg{width:100%;height:auto;transition:opacity .9s}
+.people.fut svg.gone{opacity:.12}
+@media(max-width:600px){.hr{grid-template-columns:minmax(0,1fr) 3.6em}.hr .t{grid-column:1/-1;grid-row:2}.wall{grid-template-columns:minmax(0,1fr)}.waffle{gap:3px}}
+</style>
+<section class="page band" id="deck">
+ <div class="wrap">
+  <h2>Below Deck</h2>
+  <p class="dek">The water isn't coming over the side. It is seeping in from below, among households the chip boom left behind.</p>
+
+  <article class="fig first">
+   <div class="side"><h3>One boom, two economies</h3><p>Chip profits go to two firms, their staff, shareholders and the tax office. Outside the chip sector, jobs and spending have barely moved. Seoul now calls it a K-shaped economy.</p></div>
+   <div class="vis">
+    <svg class="kshape" viewBox="0 0 640 300" role="img" aria-label="A K shape: one arm rising for chip firms and their staff, one arm falling for youth jobs and other industries">
+     <path d="M60 150 L300 150" stroke="var(--mute)" stroke-width="10" stroke-linecap="round"/>
+     <path id="kUp" d="M300 150 L560 40" stroke="var(--eng)" stroke-width="10" stroke-linecap="round" fill="none"/>
+     <path id="kDn" d="M300 150 L560 260" stroke="var(--leak)" stroke-width="10" stroke-linecap="round" fill="none"/>
+     <g font-family="Archivo" font-size="15"><text x="60" y="132" fill="var(--mute)">before the boom</text>
+     <text x="380" y="30" fill="var(--eng)" font-weight="700">SK hynix bonuses: over ₩700m</text><text x="380" y="50" fill="var(--eng)">Chips: over half of exports</text>
+     <text x="60" y="230" fill="var(--leak)" font-weight="700">Youth jobs: down for ~4 years</text><text x="60" y="250" fill="var(--leak)">Factory jobs fell 2023–2025</text></g>
+    </svg>
+   </div>
+  </article>
+
+  <article class="fig">
+   <div class="side"><h3>The average says fine. Look closer.</h3><p>On average Korean households spend 11% of income on debt payments, no worse than many rich countries. But about 11 in every 100 indebted households are past the point where they start cutting back, and among the poorest it is nearly 15.</p></div>
+   <div class="vis">
+    <div class="tg" role="group" aria-label="View"><button type="button" data-w="avg" aria-pressed="true">The average</button><button type="button" data-w="close" aria-pressed="false">Look closer</button></div>
+    <div class="waffle" id="waffle" role="img" aria-label="100 indebted households; 11 spend more than 46% of income on debt"></div>
+    <div class="wnum" id="wnum">11%</div><p class="sm" id="wnote">of household income goes on debt payments, on average</p>
+   </div>
+  </article>
+
+  <article class="fig">
+   <div class="side"><h3>Every rate rise lands on the same people</h3><p>The central bank has raised rates three times since July to cool prices and housing. Its own estimates show who pays first.</p></div>
+   <div class="vis">
+    <div class="hike" id="hike"></div>
+    <button class="hbtn" type="button" id="hikeBtn">Raise rates by 0.25 point</button>
+    <p class="sm" style="margin-top:12px">Estimated rise in delinquency rate, percentage points. Bank of Korea estimates.</p>
+   </div>
+  </article>
+
+  <article class="fig">
+   <div class="side"><h3>The banks are the bulkhead. Cracks are starting.</h3><p>Banks hold plenty of capital to absorb losses. But loans to small business owners are souring fastest in twelve years, and reserves for bad loans are falling behind.</p></div>
+   <div class="vis wall">
+    <div class="brick"><span class="big2" style="color:var(--hull)">13.9%</span><p>top-quality capital ratio, far above the minimum</p></div>
+    <div class="brick"><span class="big2" style="color:var(--hull)">0.62%</span><p>of bank loans are bad, still small</p></div>
+    <div class="brick crack"><span class="big2" style="color:var(--leak)">12-yr high</span><p>bad loans to the self-employed, up 50% in two years</p></div>
+    <div class="brick crack"><span class="big2" style="color:var(--leak)">172→147%</span><p>reserves set aside per won of bad loans at the big four banks</p></div>
+   </div>
+  </article>
+
+  <article class="fig">
+   <div class="side"><h3>The slowest leak is people</h3><p>Korea has the world's lowest fertility rate. On official projections the population falls by almost a third, and half of those left will be over 65.</p></div>
+   <div class="vis">
+    <div class="tg" role="group" aria-label="Year"><button type="button" data-p="2022" aria-pressed="true">2022</button><button type="button" data-p="2072" aria-pressed="false">2072</button></div>
+    <div class="people" id="people" role="img" aria-label="Population falling from 51.7 million in 2022 to 36.2 million in 2072; each figure is about 4 million people"></div>
+    <div class="wnum" id="pnum">51.7m</div><p class="sm">people. Each figure is about 4 million.</p>
+   </div>
+  </article>
+  <p class="take">None of these sinks the ship tomorrow. Together they slow it for years.</p>
+ <div class="nextch"><button type="button" data-go="course">Next: Who Steers →</button></div>
+ </div>
+</section>
+
+<style>
+.pulls{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:34px}
+.pull{border-top:3px solid var(--warn);padding-top:16px}
+.pull b{font:700 20px/1.2 var(--sans);color:#fff;display:block}
+.pull p{font:15.5px/1.45 var(--sans);color:#c3d2df;margin-top:8px}
+.pull span{display:block;font:600 13px/1.3 var(--sans);color:var(--warn);margin-top:10px}
+.card{margin-top:70px;border-top:2px solid #e7eef4}
+.cr{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,3fr) 9em;gap:16px;align-items:center;padding:16px 0;border-bottom:1px solid var(--nrule);font:15.5px/1.3 var(--sans)}
+.cr.h{font:700 12.5px/1 var(--sans);color:var(--nmute);letter-spacing:.04em}
+.cr b{font-weight:600;color:#fff}
+.cr .lv{display:inline-flex;align-items:center;gap:8px;font-weight:700}
+.cr .lv::before{content:"";width:11px;height:11px;border-radius:2px;background:var(--c)}
+.scen{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:40px;align-items:center;margin-top:80px}
+#mini{width:100%;height:auto;display:block}
+#mini .eng{transition:opacity .6s}
+#mini .boat{transition:transform 1.2s cubic-bezier(.2,.8,.2,1)}
+.stext{font:500 20px/1.4 var(--serif);margin-top:8px;min-height:5.6em}
+.end{font:italic 400 clamp(30px,3.6vw,48px)/1.2 var(--serif);max-width:20em;margin:90px 0 30px;color:#fff}
+footer{border-top:1px solid var(--nrule);padding:28px 0 44px;font:14px/1.5 var(--sans);color:var(--nmute);margin-top:60px}
+@media(max-width:860px){.pulls{grid-template-columns:minmax(0,1fr)}.scen{grid-template-columns:minmax(0,1fr)}.cr{grid-template-columns:minmax(0,1fr) 8em}.cr>span:nth-child(2){display:none}}
+</style>
+<section class="page band dk" id="course">
+ <div class="wrap">
+  <h2>Who Steers</h2>
+  <p class="dek">This is why it is a political risk. Everyone wants a piece of the buffers, and each claim wears them down a little.</p>
+  <div class="pulls">
+   <div class="pull"><b>Washington</b><p>A $350 billion investment pact draws up to $20 billion a year, paid from the reserves' returns.</p><span>Pulls on: the reserves</span></div>
+   <div class="pull"><b>Voters</b><p>Housing is the top complaint against the government, with approval near 40%. Rate rises make it worse.</p><span>Pulls on: the central bank</span></div>
+   <div class="pull"><b>The government</b><p>It has floated forgiving ₩100 trillion of pandemic-era small business loans and asked banks to fund debt relief.</p><span>Pulls on: bank capital</span></div>
+  </div>
+
+  <div class="card" role="table" aria-label="Risk scorecard">
+   <div class="cr h" role="row"><span>WHAT WE MEASURED</span><span>LATEST</span><span>RISK</span></div>
+   <div class="cr" role="row"><b>Current account surplus</b><span>near 20% of GDP</span><span class="lv" style="--c:var(--hull)">Low</span></div>
+   <div class="cr" role="row"><b>Short-term debt vs reserves</b><span>43% (700% in 1997)</span><span class="lv" style="--c:var(--hull)">Low</span></div>
+   <div class="cr" role="row"><b>Government debt</b><span>46% of GDP</span><span class="lv" style="--c:var(--hull)">Low</span></div>
+   <div class="cr" role="row"><b>Household debt payments</b><span>11% avg, 73% for some</span><span class="lv" style="--c:var(--leak)">Elevated</span></div>
+   <div class="cr" role="row"><b>Bank capital and bad loans</b><span>13.9% / 0.62%</span><span class="lv" style="--c:var(--warn)">Moderate</span></div>
+  </div>
+
+  <div class="scen">
+   <div>
+    <h3>Where the ship goes next</h3>
+    <div class="tg" role="group" aria-label="Scenario" style="margin-top:18px"><button type="button" data-s="base" aria-pressed="true">Most likely</button><button type="button" data-s="up" aria-pressed="false">Upside</button><button type="button" data-s="down" aria-pressed="false">Downside</button></div>
+    <p class="stext" id="stext"></p>
+   </div>
+   <svg id="mini" viewBox="0 0 560 220" role="img" aria-label="The ship in the chosen scenario">
+    <rect width="560" height="220" fill="#0f2639" rx="10"/>
+    <g class="boat" id="boat"><path d="M120 120 H420 L398 170 H142 Z" fill="#2a8c79"/><path d="M120 120 H420 L416 130 H124 Z" fill="#3cc4a6"/><rect x="300" y="80" width="90" height="40" fill="#e7eef4"/><rect x="150" y="92" width="44" height="28" fill="#1d5fd1"/><rect x="198" y="92" width="44" height="28" fill="#2f6fd9"/>
+     <circle class="eng" id="meng" cx="360" cy="150" r="22" fill="#6aa2ff" opacity=".9"/><path d="M146 162 H394" stroke="#ff7a63" stroke-width="5" id="mleak"/></g>
+    <path d="M0 168 q35 -10 70 0 t70 0 t70 0 t70 0 t70 0 t70 0 t70 0 t70 0 V220 H0 Z" fill="#0a1a2a"/>
+   </svg>
+  </div>
+
+  <p class="end">Korea's risk isn't at the border. It's at home.</p>
+  <footer>One Engine. Final presentation for Political Risk: A Multi-Dimensional Analysis, NYU Center for Global Affairs, Fall 2026. Research and design by Chelsea Zhao, assisted by Claude (Anthropic). Figures current to 8 December 2026; full citations in the two written reports.</footer>
+ </div>
+</section>
+
+<style>
+dialog#src{margin:0 0 0 auto;height:100vh;max-height:none;width:min(640px,100vw);border:0;padding:24px 24px 60px;background:var(--paper);color:var(--ink);overflow:auto}
+dialog#src::backdrop{background:rgba(5,14,24,.55)}
+#src h2{font-size:32px;margin-bottom:12px}
+#src li{font:14.5px/1.45 var(--sans);padding:8px 0;border-bottom:1px solid var(--rule)}
+#src ul{list-style:none;padding:0;margin:0}
+#closeSrc{position:absolute;right:14px;top:14px;width:44px;height:44px;border:0;background:none;font-size:28px;cursor:pointer;color:var(--mute)}
+</style>
+<dialog id="src" aria-label="Sources">
+ <button id="closeSrc" type="button" aria-label="Close">×</button>
+ <h2>Sources</h2>
+ <ul>
+  <li>Bank of Korea: balance of payments, economic outlooks (Nov 2025–Nov 2026), Financial Stability Report, household DSR estimates.</li>
+  <li>Ministry of Trade, Industry and Energy: monthly export data, via Korea Times, Digital Today and Korea Herald.</li>
+  <li>IMF Fiscal Monitor (April and October 2026); 2027 Budget Proposal.</li>
+  <li>Bank for International Settlements: household debt service ratios, 2026-Q2.</li>
+  <li>Financial Supervisory Service: bank capital ratios; non-performing loans, via Korea Herald and Kyunghyang Shinmun.</li>
+  <li>Kim Kihwan (2006), "The 1997-98 Korean Financial Crisis," Table 1.</li>
+  <li>Moody's (Feb 2026), S&amp;P (Apr 2026), Fitch (May 2026) sovereign ratings.</li>
+  <li>Statistics Korea population projections; OECD; Korea Development Institute.</li>
+  <li>Center for Strategic and International Studies; Gallup Korea; US Trade Representative announcements (Nov 2026).</li>
+ </ul>
+</dialog>
+
+<script>
+{
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const press=(grp,btn)=>{for(const b of grp.querySelectorAll('button'))b.setAttribute('aria-pressed',b===btn)};
+const seen=(el,fn)=>{const io=new IntersectionObserver(es=>{for(const e of es)if(e.isIntersecting){fn();io.disconnect()}},{threshold:.35});io.observe(el)};
+
+/* HBM stack */
+const hbm=$('#hbm');
+hbm.innerHTML=`<rect x="0" y="240" width="640" height="14" rx="3" fill="var(--rule)"/>
+<rect x="330" y="150" width="210" height="90" rx="6" fill="var(--ink)"/><text x="435" y="202" text-anchor="middle" font-family="Archivo" font-weight="700" font-size="18" fill="var(--paper)">AI processor</text>
+${[0,1,2,3,4,5,6,7].map(i=>`<g class="die" style="transform:translateY(${-200-i*20}px);opacity:0" data-i="${i}"><rect x="110" y="${222-i*22}" width="180" height="18" rx="2" fill="var(--eng)" opacity="${.55+i*.055}"/></g>`).join('')}
+<text x="200" y="278" text-anchor="middle" font-family="Archivo" font-size="15" fill="var(--mute)">HBM: memory chips stacked 8 high</text>
+<path d="M292 190 H328" stroke="var(--eng)" stroke-width="4" stroke-dasharray="4 4"/>
+<g font-family="Archivo" font-weight="700" font-size="15"><text x="560" y="40" text-anchor="end" fill="var(--eng)">SK hynix · Samsung · Micron</text><text x="560" y="62" text-anchor="end" fill="var(--mute)" font-weight="400">2 of 3 HBM makers are Korean</text></g>`;
+let hbmBusy=false;
+const stack=()=>{if(hbmBusy)return;hbmBusy=true;const ds=$$('#hbm .die');
+ for(const d of ds){d.style.transition='none';d.style.transform=`translateY(${-200-d.dataset.i*20}px)`;d.style.opacity=0}
+ hbm.getBoundingClientRect();
+ for(const d of ds){d.style.transition='';setTimeout(()=>{d.style.transform='none';d.style.opacity=1},60+d.dataset.i*160)}
+ setTimeout(()=>hbmBusy=false,60+7*160+800)};
+seen(hbm,stack);hbm.addEventListener('mouseenter',stack);
+
+/* cycle toggle */
+for(const b of $$('[data-cyc]'))b.onclick=()=>{press(b.parentNode,b);const h=b.dataset.cyc==='hbm';$('#cDram').style.opacity=h?.15:1;$('#cHbm').style.opacity=h?1:.15};
+
+/* forecast columns */
+const fc=[['Aug 2025',85],['Nov 2025',130],['Feb 2026',170],['May 2026',250],['Aug 2026',450],['Nov 2026',500]],max=550;
+const cols=$('#cols');
+cols.insertAdjacentHTML('beforeend',fc.map(([m,v],i)=>`<div class="col"><div class="v">$${v}bn</div><div class="b" data-h="${v/max*100}" style="opacity:${.35+i*.13}"></div><div class="m">${m}</div></div>`).join(''));
+$('#actl').style.bottom=(341/max*100)+'%';
+let colBusy=false;
+const grow=()=>{if(colBusy)return;colBusy=true;const bs=$$('#cols .b');
+ for(const b of bs){b.style.transition='none';b.style.height=0}
+ cols.getBoundingClientRect();
+ bs.forEach((b,i)=>{b.style.transition='';setTimeout(()=>b.style.height=`calc(${b.dataset.h}% - 30px)`,60+i*260)});
+ setTimeout(()=>colBusy=false,60+5*260+1000)};
+seen(cols,grow);cols.addEventListener('mouseenter',grow);$('#replay').onclick=grow;
+
+/* 1997 vs 2026 */
+const yrs={1997:{d:63.8,r:9.1,lab:'701%',note:'Short-term debt was seven times the reserves Korea could use (US$63.8bn vs US$9.1bn).',c:'var(--leak)'},2026:{d:42.9,r:100,lab:'43%',note:'Short-term debt is 43% of reserves (Q3 2026). Reserves are at a four-year high.',c:'var(--hull)'}};
+const setY=y=>{const o=yrs[y],m=Math.max(o.d,o.r);$('#bDebt').style.width=Math.max(o.d/m*100,4)+'%';$('#bRes').style.width=Math.max(o.r/m*100,4)+'%';$('#bDebt').textContent=y==='1997'?'$63.8bn':'43';$('#bRes').textContent=y==='1997'?'$9.1bn':'100';$('#ratio').textContent=o.lab;$('#ratio').style.color=o.c;$('#ratioNote').textContent=o.note};
+setY('1997');
+for(const b of $$('[data-yr]'))b.onclick=()=>{press(b.parentNode,b);setY(b.dataset.yr)};
+
+/* waffle */
+const wf=$('#waffle');wf.innerHTML=Array.from({length:100},(_,i)=>`<i class="${i<11?'r':''}"></i>`).join('');
+for(const b of $$('[data-w]'))b.onclick=()=>{press(b.parentNode,b);const c=b.dataset.w==='close';wf.classList.toggle('hot',c);$('#wnum').textContent=c?'11 in 100':'11%';$('#wnum').style.color=c?'var(--leak)':'';$('#wnote').textContent=c?'indebted households spend over 46% of income on debt, the point where they cut spending. Among the poorest fifth: 14.5 in 100.':'of household income goes on debt payments, on average'};
+
+/* rate hike */
+const hk=[['Lowest-income fifth',.48,'q1'],['Second-lowest fifth',.40,''],['Self-employed',.32,''],['All indebted households',.27,'']];
+$('#hike').innerHTML=hk.map(([g,v,c])=>`<div class="hr ${c}"><span>${g}</span><div class="t"><div class="f" data-w="${v/.5*100}"></div></div><em>+0.00</em></div>`).join('');
+let hiked=false;$('#hikeBtn').onclick=()=>{hiked=!hiked;$$('#hike .hr').forEach((r,i)=>{r.querySelector('.f').style.width=hiked?r.querySelector('.f').dataset.w+'%':0;r.querySelector('em').textContent=hiked?'+'+hk[i][1].toFixed(2):'+0.00'});$('#hikeBtn').textContent=hiked?'Reset':'Raise rates by 0.25 point'};
+
+/* population: 13 figures ~ 51.7m at ~4m each; 2072 keeps 9 */
+const fig='<svg viewBox="0 0 20 40"><circle cx="10" cy="7" r="6" fill="currentColor"/><path d="M2 40V20a8 8 0 0 1 16 0v20z" fill="currentColor"/></svg>';
+const pp=$('#people');pp.innerHTML=Array.from({length:13},()=>fig).join('');
+[...pp.children].forEach((s,i)=>{s.style.color=i<9?'var(--ink)':'var(--mute)';if(i>=9)s.classList.add('gone')});
+for(const b of $$('[data-p]'))b.onclick=()=>{press(b.parentNode,b);const f=b.dataset.p==='2072';pp.classList.toggle('fut',f);$('#pnum').textContent=f?'36.2m':'51.7m';$('#pnum').style.color=f?'var(--leak)':''};
+
+/* scenarios */
+const sc={base:['The AI boom cools slowly. Growth returns to normal, rates stay tight, and the government keeps its majority to 2028. Concentrated, but steady.',1,0,'translateX(0)'],up:['AI spending keeps climbing and HBM orders stay full. Lower oil prices help, and growth starts to spread beyond chips.',1,0,'translateX(40px)'],down:['AI spending drops sharply. Chip earnings, stocks and tax revenue fall together, and indebted households feel it first. A recession, but not a crisis: the hull holds.',.12,1,'translateX(-30px) translateY(10px) rotate(-2deg)']};
+const setS=k=>{const [t,e,l,tr]=sc[k];$('#stext').textContent=t;$('#meng').style.opacity=e;$('#mleak').setAttribute('stroke-width',l?16:5);$('#boat').style.transform=tr};
+setS('base');for(const b of $$('[data-s]'))b.onclick=()=>{press(b.parentNode,b);setS(b.dataset.s)};
+
+/* nav highlight + sources */
+const links=$$('#chap a'),pages=$$('.page');
+const show=id=>{document.documentElement.classList.add('paged');if(!document.getElementById(id)||!document.getElementById(id).classList.contains('page'))id='top';
+ for(const p of pages)p.classList.toggle('cur',p.id===id);
+ for(const a of links)a.classList.toggle('on',a.getAttribute('href')==='#'+id);
+ window.scrollTo({top:0,behavior:'instant'});
+ try{history.replaceState(null,'','#'+id)}catch(e){}};
+for(const a of [...links,$('.brand')])a.addEventListener('click',e=>{e.preventDefault();show(a.getAttribute('href').slice(1))});
+for(const b of $$('[data-go]'))b.onclick=()=>show(b.dataset.go);
+show(location.hash.slice(1)||'top');
+$('#openSrc').onclick=()=>$('#src').showModal();$('#closeSrc').onclick=()=>$('#src').close();
+}
+</script>
+</body>
+</html>
