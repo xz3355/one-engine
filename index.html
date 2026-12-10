@@ -40,7 +40,7 @@ p{margin:0}button{font:inherit;color:inherit}
 :focus-visible{outline:3px solid var(--warn);outline-offset:3px}
 .rnow{margin-top:26px}.rnow b{display:block;font:800 clamp(56px,6vw,84px)/.9 var(--sans);font-stretch:68%;color:var(--leak)}.rnow span{display:block;font:14px/1.4 var(--sans);color:var(--mute);margin-top:8px}
 .dsrdef{font:500 15px/1.45 var(--sans);border-left:3px solid var(--leak);padding:6px 0 6px 12px;margin:16px 0 14px}.dsrdef b{font-weight:700}
-.drow{display:flex;align-items:center;flex-wrap:wrap;gap:4px 8px}.drow+.drow{margin-top:12px}.frac{display:inline-flex;flex-direction:column;text-align:center}.frac>span:first-child{border-bottom:1.5px solid currentColor;padding:0 6px 3px}.frac>span:last-child{padding:3px 6px 0}
+.drow{display:block}.drow+.drow{margin-top:16px}.dname{font:700 14px/1.3 var(--sans);letter-spacing:.02em;text-transform:uppercase;opacity:.75;margin-bottom:8px}.deq{display:flex;align-items:center;gap:10px;font:500 16px/1.25 var(--sans)}.deq .sym{font:700 18px/1 var(--sans)}.deq .eq{font-size:18px}.frac{display:inline-flex;flex-direction:column;align-items:stretch;text-align:center}.frac>span:first-child{border-bottom:2px solid currentColor;padding:0 8px 5px}.frac>span:last-child{padding:5px 8px 0}
 html.paged .page:not(.cur){display:none}
 .page.cur{animation:pgin .45s ease both}
 @keyframes pgin{from{opacity:0;transform:translateY(14px)}}
@@ -221,7 +221,7 @@ html.paged .page:not(.cur){display:none}
   <p class="dek">If the engine stalled, could Korea pay what it owes the world? In 1997 the answer was no. Today it is not close.</p>
 
   <article class="fig first">
-   <div class="side"><h3>Debt due within a year, against the dollars on hand</h3><div class="dsrdef"><div class="drow"><b>Short-term external debt to FX reserves</b> = <span class="frac"><span>foreign debt due within a year</span><span>foreign exchange reserves</span></span></div></div><p>In 1997 short-term foreign debt was about seven times the reserves Korea could use, and foreign banks pulled out. Today reserves cover it more than twice over.</p></div>
+   <div class="side"><h3>Debt due within a year, against the dollars on hand</h3><div class="dsrdef"><div class="drow"><div class="dname">Short-term external debt to FX reserves</div><div class="deq"><span class="sym">Ratio</span><span class="eq">=</span><span class="frac"><span>Short-term external debt</span><span>Foreign exchange reserves</span></span></div></div></div><p>In 1997 short-term foreign debt was about seven times the reserves Korea could use, and foreign banks pulled out. Today reserves cover it more than twice over.</p></div>
    <div class="vis">
     <div class="tg" role="group" aria-label="Year"><button type="button" data-yr="1997" aria-pressed="true">1997</button><button type="button" data-yr="2026" aria-pressed="false">2026</button></div>
     <div class="duel">
@@ -289,7 +289,7 @@ html.paged .page:not(.cur){display:none}
   </article>
 
   <article class="fig">
-   <div class="side"><h3>The average says fine. Look closer.</h3><div class="dsrdef"><div class="drow"><b>Household debt service ratio (DSR)</b> = <span class="frac"><span>loan payments (interest + principal)</span><span>income</span></span></div></div><p>On average, Korean households' DSR is 11%, no worse than other advanced economies. But about 11 in every 100 indebted households have a DSR above 46%, the point where they start cutting back. Among the poorest, it is nearly 15.</p></div>
+   <div class="side"><h3>The average says fine. Look closer.</h3><div class="dsrdef"><div class="drow"><div class="dname">Household debt service ratio</div><div class="deq"><span class="sym">DSR</span><span class="eq">=</span><span class="frac"><span>Interest + principal payments</span><span>Disposable income</span></span></div></div></div><p>On average, Korean households' DSR is 11%, no worse than other advanced economies. But about 11 in every 100 indebted households have a DSR above 46%, the point where they start cutting back. Among the poorest, it is nearly 15.</p></div>
    <div class="vis">
     <div class="tg" role="group" aria-label="View"><button type="button" data-w="avg" aria-pressed="true">The average</button><button type="button" data-w="close" aria-pressed="false">Look closer</button></div>
     <div class="waffle" id="waffle" role="img" aria-label="100 indebted households; 11 have a DSR above 46%"></div>
@@ -307,7 +307,7 @@ html.paged .page:not(.cur){display:none}
   </article>
 
   <article class="fig">
-   <div class="side"><h3>The banks are the bulkhead. Cracks are starting.</h3><div class="dsrdef"><div class="drow"><b>CET1 ratio</b> = <span class="frac"><span>top-quality capital (common equity)</span><span>risk-weighted assets</span></span></div><div class="drow"><b>NPL ratio</b> = <span class="frac"><span>non-performing (bad) loans</span><span>total loans</span></span></div></div><p>Banks hold plenty of capital to absorb losses. But loans to small business owners are souring fastest in twelve years, and reserves for bad loans are falling behind.</p></div>
+   <div class="side"><h3>The banks are the bulkhead. Cracks are starting.</h3><div class="dsrdef"><div class="drow"><div class="dname">Common equity tier 1 ratio</div><div class="deq"><span class="sym">CET1</span><span class="eq">=</span><span class="frac"><span>Common equity tier 1 capital</span><span>Risk-weighted assets</span></span></div></div><div class="drow"><div class="dname">Non-performing loan ratio</div><div class="deq"><span class="sym">NPL</span><span class="eq">=</span><span class="frac"><span>Non-performing loans</span><span>Total loans</span></span></div></div></div><p>Banks hold plenty of capital to absorb losses. But loans to small business owners are souring fastest in twelve years, and reserves for bad loans are falling behind.</p></div>
    <div class="vis wall">
     <div class="brick"><span class="big2" style="color:var(--hull)">13.9%</span><p><b>CET1 ratio</b>: top-quality capital, far above the minimum</p></div>
     <div class="brick"><span class="big2" style="color:var(--hull)">0.62%</span><p><b>NPL ratio</b>: share of bank loans gone bad, still small</p></div>
